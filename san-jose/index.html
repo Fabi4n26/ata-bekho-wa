@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Taekwondo ATA Bekho · Familias del Colegio San José</title>
+<meta name="description" content="Primera clase gratis y precios de diciembre para las familias del Colegio San José de Chicureo.">
+<meta name="theme-color" content="#141011">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root { --rojo: #D90209; --negro: #141011; --verde: #25D366; --verde2: #128C7E; --amarillo: #FFD54A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif; background: #f6f3f0; color: var(--negro); line-height: 1.45; padding-bottom: 104px; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  img { display: block; max-width: 100%; }
+
+  /* Portada */
+  .hero { background: radial-gradient(120% 90% at 85% 0%, #3a0204 0%, #000 60%); color: #fff; padding: 18px 20px 26px; position: relative; overflow: hidden; }
+  .logos { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .logos .bekho { height: 34px; width: auto; }
+  .logos .ata { height: 30px; width: auto; }
+  .hero .tigre { position: absolute; right: -28px; bottom: -14px; width: 170px; opacity: .95; filter: drop-shadow(0 6px 18px rgba(0,0,0,.5)); }
+  .kicker { display: inline-block; margin-top: 20px; background: var(--rojo); color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .6px; padding: 5px 11px; border-radius: 99px; }
+  .hero h1 { font-size: 30px; line-height: 1.08; font-weight: 900; margin-top: 12px; max-width: 70%; }
+  .hero h1 span { color: var(--amarillo); }
+  .hero p.sub { margin-top: 10px; font-size: 15px; max-width: 64%; opacity: .92; }
+
+  /* Gancho */
+  .gancho { margin: -14px 16px 0; position: relative; z-index: 2; background: var(--amarillo); border-radius: 18px; padding: 16px 18px; box-shadow: 0 10px 24px rgba(0,0,0,.15); text-align: center; }
+  .gancho .big { font-size: 25px; font-weight: 900; line-height: 1.1; }
+  .gancho .small { font-size: 14px; font-weight: 600; margin-top: 4px; }
+
+  section { margin: 18px 16px 0; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 2px 10px rgba(0,0,0,.05); }
+  h2 { font-size: 19px; font-weight: 800; line-height: 1.2; margin-bottom: 10px; }
+  .t { font-size: 11px; font-weight: 700; letter-spacing: 1.6px; color: var(--rojo); margin-bottom: 4px; }
+
+  /* Beneficios */
+  .gana { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .gana div { background: #faf6f3; border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .gana b { display: block; font-size: 15px; }
+
+  /* Plan recomendado */
+  .reco { background: var(--negro); color: #fff; }
+  .reco .t { color: var(--amarillo); }
+  .reco .precio { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 6px 0 2px; }
+  .reco .precio .now { font-size: 38px; font-weight: 900; color: var(--amarillo); line-height: 1; }
+  .reco .precio .antes { font-size: 15px; opacity: .65; text-decoration: line-through; }
+  .reco .mes { font-size: 14px; opacity: .9; }
+  .reco .porque { margin-top: 10px; font-size: 14px; background: rgba(255,255,255,.08); border-radius: 12px; padding: 10px 12px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .tags span { font-size: 12.5px; font-weight: 700; background: var(--rojo); border-radius: 99px; padding: 4px 10px; }
+
+  /* Otros planes */
+  .planes { list-style: none; }
+  .planes li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px dashed #e6dfda; font-size: 14.5px; }
+  .planes li:last-child { border-bottom: 0; }
+  .planes .p { font-weight: 800; white-space: nowrap; text-align: right; }
+  .planes .p small { display: block; font-weight: 400; font-size: 12px; opacity: .6; text-decoration: line-through; }
+  .nota { font-size: 13px; color: #6b5f59; margin-top: 8px; }
+
+  /* Horarios */
+  .hor { display: grid; gap: 10px; }
+  .hor .g { border-left: 5px solid var(--rojo); background: #faf6f3; border-radius: 10px; padding: 10px 12px; }
+  .hor .g.tg { border-left-color: #f39200; }
+  .hor .g b { font-size: 15px; }
+  .hor .g div { font-size: 14px; margin-top: 2px; }
+
+  /* Tigers */
+  .animales { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+  .animales img { width: 100%; aspect-ratio: 1; object-fit: contain; background: #fff7ec; border-radius: 12px; padding: 4px; }
+  .animales img:nth-child(n+6) { grid-column: auto; }
+
+  /* Primer día */
+  .lista { list-style: none; font-size: 14.5px; }
+  .lista li { padding: 6px 0 6px 30px; position: relative; }
+  .lista li span { position: absolute; left: 0; top: 5px; font-size: 18px; }
+
+  .camp { background: linear-gradient(135deg, #ff9a1f, #f25c05); color: #fff; }
+  .camp h2 { margin-bottom: 4px; }
+  .camp p { font-size: 14px; }
+
+  footer { text-align: center; font-size: 12.5px; color: #8a7d77; margin: 20px 16px 8px; }
+
+  /* Botón fijo */
+  .cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: linear-gradient(to top, rgba(246,243,240,1) 60%, rgba(246,243,240,0)); }
+  .cta a { display: flex; align-items: center; gap: 12px; max-width: 520px; margin: 0 auto; text-decoration: none; color: #fff; background: linear-gradient(135deg, var(--verde), var(--verde2)); border-radius: 18px; padding: 12px 16px; box-shadow: 0 8px 22px rgba(18,140,126,.45); }
+  .cta svg { flex: 0 0 34px; }
+  .cta .l1 { font-size: 17px; font-weight: 800; line-height: 1.15; }
+  .cta .l2 { font-size: 12.5px; opacity: .95; }
+  @media (max-width: 360px) { .hero h1 { font-size: 26px; } .hero .tigre { width: 140px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="logos">
+      <img class="bekho" src="../img/bekho.png" alt="ATA Bekho">
+      <img class="ata" src="../img/ata-blanco.png" alt="ATA Taekwondo">
+    </div>
+    <div class="kicker">★ FAMILIAS DEL COLEGIO SAN JOSÉ ★</div>
+    <h1>Más <span>confianza</span> y disciplina con el taekwondo</h1>
+    <p class="sub">Clases en nuestra academia, en Camino Chicureo Km 1. Desde los 3 años.</p>
+    <img class="tigre" src="../img/tigre-grande.webp" alt="">
+  </header>
+
+  <div class="gancho">
+    <div class="big">🥋 Primera clase GRATIS</div>
+    <div class="small">Venga a probar sin compromiso · Matrícula gratis hasta el 31 de diciembre</div>
+  </div>
+
+  <section>
+    <div class="t">LO QUE GANA SU HIJO</div>
+    <div class="gana">
+      <div>💪<b>Confianza</b>se atreve más, dentro y fuera del colegio</div>
+      <div>🎯<b>Disciplina</b>aprende a escuchar y a terminar lo que empieza</div>
+      <div>🤝<b>Respeto</b>con sus profes, compañeros y en casa</div>
+      <div>🦁<b>Liderazgo</b>cada cinturón es una meta lograda</div>
+    </div>
+  </section>
+
+  <section class="reco">
+    <div class="t">LE RECOMENDAMOS</div>
+    <h2>Semestral especial · 2 veces por semana</h2>
+    <div class="precio"><span class="now">$280.000</span><span class="antes">$331.500</span></div>
+    <div class="mes">6 meses: unos $46.667 al mes</div>
+    <div class="porque">¿Por qué? 2 veces por semana es lo justo para avanzar sin que se haga pesado, y en 6 meses ya se nota el cambio.</div>
+    <div class="tags"><span>Matrícula gratis</span><span>Precio de diciembre</span></div>
+  </section>
+
+  <section>
+    <div class="t">OTRAS OPCIONES</div>
+    <ul class="planes">
+      <li>Mensual, 2 veces por semana <span class="p">$50.000<small>$65.000</small></span></li>
+      <li>Flexible: 4 meses (dic. a marzo), 2 veces por semana <span class="p">$180.000<small>$260.000</small></span></li>
+      <li>Mensual, 1 vez por semana <span class="p">$40.000</span></li>
+    </ul>
+    <p class="nota">⏳ Precios válidos para inscripciones hasta el 31 de diciembre. Matrícula gratis en todos los planes hasta esa fecha. Examen de cinturón aparte: $35.000.</p>
+    <p class="nota">📆 Empieza el día que se inscribe: su mes corre desde esa fecha.</p>
+  </section>
+
+  <section>
+    <div class="t">HORARIOS · CAMINO CHICUREO KM 1</div>
+    <div class="hor">
+      <div class="g tg"><b>🐯 Prebásica (Tigers)</b><div>Lunes, miércoles y jueves 16:00 · Viernes 16:30 · Sábado 10:00</div></div>
+      <div class="g"><b>🥋 Básica y mayores</b><div>Lunes, miércoles y jueves 17:00 · Martes 17:15 · Viernes 17:30 · Sábado 11:00</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="t">PROGRAMA TIGERS · 3 A 6 AÑOS</div>
+    <h2>Cada cinturón es un animal 🐢🐯🦅</h2>
+    <p style="font-size:14.5px">Los más chicos aprenden jugando: equilibrio, coordinación y concentración. Cada vez que suben de cinturón ganan un nuevo animal.</p>
+    <div class="animales">
+      <img src="../img/tortuga.webp" alt="Tortuga">
+      <img src="../img/tigre.webp" alt="Tigre">
+      <img src="../img/chita.webp" alt="Chita">
+      <img src="../img/leon.webp" alt="León">
+      <img src="../img/aguila.webp" alt="Águila">
+      <img src="../img/fenix.webp" alt="Fénix">
+      <img src="../img/dragon.webp" alt="Dragón">
+      <img src="../img/cobra.webp" alt="Cobra">
+      <img src="../img/pantera.webp" alt="Pantera">
+    </div>
+  </section>
+
+  <section>
+    <h2>🙌 La primera clase, sin nervios</h2>
+    <ul class="lista">
+      <li><span>👋</span>Lo reciben el profesor Fabián o el profesor Rodrigo.</li>
+      <li><span>👕</span>Solo ropa deportiva y una botella de agua. No necesita uniforme para probar.</li>
+      <li><span>🥋</span>Parte desde cero: no hace falta saber nada.</li>
+      <li><span>📍</span>Camino Chicureo Km 1, Club de Tenis.</li>
+    </ul>
+  </section>
+
+  <section class="camp">
+    <h2>☀️ ¿Y en vacaciones? Summer Camp</h2>
+    <p>Semanas de diciembre y enero, en las mañanas. Desde $85.000 la semana (precio hasta el 31-12). Pregúntenos por WhatsApp.</p>
+  </section>
+
+  <footer>Taekwondo ATA Bekho · Academia Chicureo · +56 9 9270 3237<br>Respondemos por WhatsApp hasta las 21:00</footer>
+</div>
+
+<div class="cta">
+  <a href="https://wa.me/56992703237?text=Hola!%20Soy%20apoderado%2Fa%20del%20Colegio%20San%20Jos%C3%A9%20(vi%20la%20info%20del%20QR).%20Quiero%20agendar%20la%20primera%20clase%20gratis%20para%20mi%20hijo%2Fa%20de%20___%20a%C3%B1os%20%F0%9F%A5%8B">
+    <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.5c0 2.4.7 4.7 2 6.7L3.2 29l7-2c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.5S23 3 16 3zm0 22.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4a10.2 10.2 0 0 1-1.6-5.4C5.4 9.9 10.1 5.3 16 5.3s10.6 4.6 10.6 10.3S21.9 25.8 16 25.8zm5.8-7.7c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>
+    <div>
+      <div class="l1">Agendar la primera clase gratis</div>
+      <div class="l2">Por WhatsApp · el mensaje ya va escrito</div>
+    </div>
+  </a>
+</div>
+</body>
+</html>
