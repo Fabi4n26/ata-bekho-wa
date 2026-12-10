@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abriendo WhatsApp · ATA Bekho</title>
+<!--
+  Puente a WhatsApp de ATA Bekho · Academia Chicureo.
+  Se publica UNA vez (GitHub Pages, repo público Fabi4n26/ata-bekho-wa) y se reutiliza siempre.
+  El mensaje viaja en el enlace:  ?t=<texto>   (opcional: &n=<número solo dígitos>, por defecto la academia).
+  Celular Android -> app WhatsApp directo · iPhone -> app WhatsApp · Computador -> WhatsApp Web.
+  Los enlaces se arman con marketing/enlaces/crear-enlace.js (no editar a mano).
+  Fuente oficial: repo privado academia-chicureo, marketing/enlaces/puente/index.html.
+-->
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: Arial, sans-serif; background: linear-gradient(160deg,#FFF4E0,#E9FBEF); color: #141011; text-align: center; }
+  .box { padding: 28px 22px; max-width: 380px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { font-size: 15px; color: #444; margin: 0 0 20px; }
+  a.btn { display: block; background: #1FB75E; color: #fff; text-decoration: none; font-weight: bold; font-size: 17px;
+          padding: 14px 18px; border-radius: 12px; box-shadow: 0 4px 0 #0B6B3A; }
+  .alt { display: block; margin-top: 14px; font-size: 14px; color: #128C4E; }
+  .foot { margin-top: 26px; font-size: 12px; color: #888; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🥋 Abriendo WhatsApp…</h1>
+  <p>Si no se abre solo, toca el botón. El mensaje ya va escrito.</p>
+  <a class="btn" id="btn" href="https://wa.me/56992703237">💬 Abrir WhatsApp</a>
+  <a class="alt" id="alt" href="https://web.whatsapp.com/send?phone=56992703237">¿Estás en el computador? Abrir WhatsApp Web</a>
+  <div class="foot">ATA Bekho · Academia Chicureo</div>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var phone = (q.get('n') || '56992703237').replace(/\D/g, '') || '56992703237';
+  var text = (q.get('t') || 'Hola! Quiero más información sobre ATA Bekho 🥋').slice(0, 600);
+  var t = encodeURIComponent(text);
+
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  var webUrl = 'https://web.whatsapp.com/send?phone=' + phone + '&text=' + t;
+  var apiUrl = 'https://api.whatsapp.com/send?phone=' + phone + '&text=' + t;
+  var iosUrl = 'whatsapp://send?phone=' + phone + '&text=' + t;
+  // Android: "intent://" abre la app (WhatsApp o Business) y, si no está instalada, cae a la página oficial.
+  var androidUrl = 'intent://send?phone=' + phone + '&text=' + t +
+                   '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(apiUrl) + ';end';
+
+  var target = isAndroid ? androidUrl : (isIOS ? iosUrl : webUrl);
+  document.getElementById('btn').href = (isAndroid || isIOS) ? target : webUrl;
+  document.getElementById('alt').href = webUrl;
+  if (isAndroid || isIOS) document.getElementById('alt').style.display = 'none';
+
+  location.href = target;
+  // iPhone sin la app: a los 2,5 s va a la página oficial de WhatsApp.
+  if (isIOS) setTimeout(function () { if (!document.hidden) location.href = apiUrl; }, 2500);
+})();
+</script>
+</body>
+</html>
